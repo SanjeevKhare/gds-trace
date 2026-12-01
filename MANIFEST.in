@@ -1,0 +1,6 @@
+# Reset setuptools defaults and include only reviewed source paths.
+prune *
+exclude *
+include README.md pyproject.toml MANIFEST.in
+include src/layouttrace_gds/*.py
+include tests/*.py

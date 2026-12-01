@@ -1,0 +1,20 @@
+# Track only the package source, synthetic test source, and build metadata.
+# Keep local inputs and generated outputs outside the tracked paths.
+/*
+!/.gitignore
+!/MANIFEST.in
+!/README.md
+!/pyproject.toml
+!/src/
+!/tests/
+
+/src/*
+!/src/layouttrace_gds/
+/src/layouttrace_gds/*
+!/src/layouttrace_gds/*.py
+
+/tests/*
+!/tests/*.py
+
+# Keep instructions ignored at every depth, regardless of capitalization.
+[Aa][Gg][Ee][Nn][Tt][Ss].[Mm][Dd]
