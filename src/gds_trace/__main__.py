@@ -10,7 +10,7 @@ from . import GDSReadError, read_layout
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="layouttrace-gds")
+    parser = argparse.ArgumentParser(prog="gds-trace")
     commands = parser.add_subparsers(dest="command", required=True)
     inspect = commands.add_parser("inspect", help="print a layout summary as JSON")
     inspect.add_argument("file", help="path to the GDSII file")
@@ -21,7 +21,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         layout = read_layout(args.file)
     except (GDSReadError, OSError) as error:
-        print(f"layouttrace-gds: {error}", file=sys.stderr)
+        print(f"gds-trace: {error}", file=sys.stderr)
         return 1
 
     if args.command == "validate":

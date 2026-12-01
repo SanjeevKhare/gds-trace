@@ -9,7 +9,7 @@ import sys
 import tempfile
 import unittest
 
-from layouttrace_gds import GDSReadError, iter_records, read_layout
+from gds_trace import GDSReadError, iter_records, read_layout
 
 
 def record(kind, data_type=0, payload=b""):
@@ -256,7 +256,7 @@ class CommandTests(unittest.TestCase):
             path = Path(workspace, "synthetic.gds")
             path.write_bytes(content)
             return subprocess.run(
-                [sys.executable, "-m", "layouttrace_gds", command, str(path)],
+                [sys.executable, "-m", "gds_trace", command, str(path)],
                 capture_output=True,
                 text=True,
                 check=False,

@@ -2,5 +2,5 @@
 prune *
 exclude *
 include README.md pyproject.toml MANIFEST.in
-include src/layouttrace_gds/*.py
+include src/gds_trace/*.py
 include tests/*.py

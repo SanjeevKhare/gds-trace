@@ -1,6 +1,6 @@
-# LayoutTrace GDS
+# GDS Trace
 
-LayoutTrace GDS reads GDSII files in Python. It preserves integer coordinates in the source database units and records the byte offset of each element, so a reader can identify the source of a geometry feature.
+GDS Trace reads GDSII files in Python. It preserves integer coordinates in the source database units and records the byte offset of each element, so a reader can identify the source of a geometry feature.
 
 ## Install and inspect
 
@@ -9,11 +9,11 @@ Use Python 3.10 or newer. From a checkout, install with `python -m pip install .
 Given a synthetic fixture at `synthetic.gds`, inspect its hierarchy and element counts as JSON or check its records and cell references.
 
 ```sh
-layouttrace-gds inspect synthetic.gds
-layouttrace-gds validate synthetic.gds
+gds-trace inspect synthetic.gds
+gds-trace validate synthetic.gds
 ```
 
-Both commands are also available through `python -m layouttrace_gds`. Validation reports parse and reference errors with a nonzero exit status. A successful result covers the reader's supported checks. Fabrication rules and geometry validity require their own checks.
+Both commands are also available through `python -m gds_trace`. Validation reports parse and reference errors with a nonzero exit status. A successful result covers the reader's supported checks. Fabrication rules and geometry validity require their own checks.
 
 ## Python API
 
@@ -22,7 +22,7 @@ Both commands are also available through `python -m layouttrace_gds`. Validation
 The reader decodes `BOUNDARY`, `PATH`, `SREF`, `AREF`, `TEXT`, `BOX`, and `NODE`. It retains path parameters, reference transforms, array dimensions, and element properties. Unmodeled metadata is available as raw `extra_records` on the layout, cell, or element. References remain hierarchical, and XY values remain in their source cell's coordinates. Repeated `XY` records are rejected with a byte offset.
 
 ```python
-from layouttrace_gds import read_layout
+from gds_trace import read_layout
 
 layout = read_layout("synthetic.gds")
 for name in layout.top_cells:
@@ -34,7 +34,7 @@ for name in layout.top_cells:
 For a lower-level record audit, `iter_records(stream)` yields each binary record with its offset, length, numeric record and data types, and raw payload.
 
 ```python
-from layouttrace_gds import iter_records
+from gds_trace import iter_records
 
 with open("synthetic.gds", "rb") as stream:
     for record in iter_records(stream):

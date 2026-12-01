@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "layouttrace-gds"
+name = "gds-trace"
 version = "0.1.0.dev0"
 description = "A Python GDSII reader that retains source locations and database coordinates"
 readme = "README.md"
@@ -12,11 +12,11 @@ dependencies = []
 license-files = []
 
 [project.scripts]
-layouttrace-gds = "layouttrace_gds.__main__:main"
+gds-trace = "gds_trace.__main__:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
-packages = ["layouttrace_gds"]
+packages = ["gds_trace"]
 include-package-data = false
 
 [tool.setuptools.exclude-package-data]

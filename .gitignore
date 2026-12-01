@@ -9,9 +9,9 @@
 !/tests/
 
 /src/*
-!/src/layouttrace_gds/
-/src/layouttrace_gds/*
-!/src/layouttrace_gds/*.py
+!/src/gds_trace/
+/src/gds_trace/*
+!/src/gds_trace/*.py
 
 /tests/*
 !/tests/*.py
